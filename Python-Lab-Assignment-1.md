@@ -16,8 +16,8 @@ The code snippets has a time complexity of O(n) and they produce result in effic
 
 # Configuration:
 
-•	PyCharm IDE
-•	Python 3.6.4
+•PyCharm IDE
+•Python 3.6.4
 
 # Screenshots:
 
@@ -28,7 +28,7 @@ c) Should have atleast one special character in [$@!*]
 d) Should have atleast one lowercase and atleast one uppercase character
 Use loops to write a python program for the above scenario.
 
-# Output:
+**Output:**
 
 •Should have at least one uppercase and lowercase character
  
@@ -45,7 +45,7 @@ a) Middle word
 b) Longest word in the sentence
 c) Reverse all the words in sentence
 
-# Output:
+**Output:**
 
 •The input sentence contains even length and the result is printed according to the given rule
 
@@ -58,7 +58,7 @@ c) Reverse all the words in sentence
 3) Given a list of n number, write a Python program to find triplets 
 in the list which gives the sum of zero.
 
-# Output:
+**Output:**
 
 •Triplets whose sum is equal to zero are printed
  
@@ -67,7 +67,7 @@ in the list which gives the sum of zero.
 4) Consider the following scenario. You have a list of students who are attending class “Python” and another list of students who are attending class “Web Application”.
 Find the list of students who are attending both the classes. Also find the list of students who are not common in both the classes. Print it.
 
-# Output:
+**Output:**
 
 •The union and intersection of two lists i.e. Webapp and Python are printed
  
@@ -75,11 +75,11 @@ Find the list of students who are attending both the classes. Also find the list
 
 # Explanation using Code Snippets:
 
-Question 1
+**Question 1**
 
 I’ve used for and if-elif loop statements to satisfy the given rules and conditions. Isdigit(), isupper() and islower() functions are used to check whether the given password contains the digits, upper case and lower case.
 
-Code Snippet:
+**Code Snippet:**
 
 password=input("Please enter the password: ")
 #Special characters are stored in a list
@@ -110,11 +110,11 @@ for i in password:
         print("Password Accepted by meeting all rules")
         break
 
-Question 2
+**Question 2**
 
 The given input is breakdown to list using spilt() function and then the length of it is evaluated by len(). Using this method the middle elements in the list are retrieved and the longest element is printed using sorted function.
 
-Code Snippet:
+**Code Snippet:**
 
 sentence=input("Please enter the sentence: ")
 list1=sentence.split()
@@ -141,11 +141,11 @@ for x in range(var2):
     y=y+1
 print(list2)
 
-Question 3
+**Question 3**
 
 Combinations library is imported from itertools in this code snippet. Different combinations without repetitions for the given list are produced using combinations functions.
 
-Code Snippet:
+**Code Snippet:**
 
 from itertools import combinations
 new_list=[]
@@ -162,10 +162,11 @@ for i in range(var1):
 ****Print all the triplets whose sum is equal to zero
 print(print_list)
 
-Question 4
+**Question 4**
 
 The union and intersection of the Webapp list and python list are produced using for and if loop block statements.
-Code Snippet:
+
+**Code Snippet:**
 
 webapp=['Saketh','Pujitha','Sravani','Veda'] # Webapplication Student List
 python=['Saketh','Pujitha','Sudheesha','Namrata','Sarat'] # Python List
@@ -198,7 +199,7 @@ The given code snippets doesn’t have any limitations as they have met all rule
 
 # References:
 
-•https://www.tutorialgateway.org/python-isupper/
-•https://stackoverflow.com/questions/33883512/check-if-any-character-of-a-string-is-uppercase-python/33883545
-•https://www.hackmath.net/en/calculator/combinations-and-permutations?n=9&k=3&order=0&repeat=1
-•https://www.google.com/search?ei=TRlyWqe0MaLYjwSbjrn4BA&q=reverse+list+of+strings+python&oq=reverse+list+of+st&gs_l=psy-ab.3.0.0j0i22i30k1l8.76746.88889.0.90345.20.16.1.3.3.0.179.1523.13j3.16.0....0...1c.1.64.psy-ab..0.20.1605...35i39k1j0i67k1j0i131k1j0i131i20i264k1j0i20i264k1j0i131i67k1j0i10k1j0i20i263i264k1j0i20i263k1.0.2nrby1W8MSA
+* https://www.tutorialgateway.org/python-isupper/
+* https://stackoverflow.com/questions/33883512/check-if-any-character-of-a-string-is-uppercase-python/33883545
+* https://www.hackmath.net/en/calculator/combinations-and-permutations?n=9&k=3&order=0&repeat=1
+* https://www.google.com/search?ei=TRlyWqe0MaLYjwSbjrn4BA&q=reverse+list+of+strings+python&oq=reverse+list+of+st&gs_l=psy-ab.3.0.0j0i22i30k1l8.76746.88889.0.90345.20.16.1.3.3.0.179.1523.13j3.16.0....0...1c.1.64.psy-ab..0.20.1605...35i39k1j0i67k1j0i131k1j0i131i20i264k1j0i20i264k1j0i131i67k1j0i10k1j0i20i263i264k1j0i20i263k1.0.2nrby1W8MSA
