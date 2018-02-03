@@ -32,14 +32,24 @@ Use loops to write a python program for the above scenario.
 
 •Should have at least one uppercase and lowercase character
  
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%201/Documentation/A1_1.png)
+
 •The password must contain special character
- 
+
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%201/Documentation/A1_2.png)
+
 •The password range should be in between 6 and 16
- 
+
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%201/Documentation/A1_4.png)
+
 •Password should have at least one number
- 
+
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%201/Documentation/A1_5.png)
+
 •Password met all the rules specified and executed by passing all constraints
- 
+
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%201/Documentation/A1_3.png)
+
 2. Write a Python function that accepts a sentence of words from user and display the following:
 a) Middle word
 b) Longest word in the sentence
@@ -49,11 +59,11 @@ c) Reverse all the words in sentence
 
 •The input sentence contains even length and the result is printed according to the given rule
 
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%201/Documentation/A2_Even%20Input.png)
 
- 
 •The input sentence contains odd length and the result is printed according to the given rule
- 
 
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%201/Documentation/A2_Odd%20Input.png)
 
 3. Given a list of n number, write a Python program to find triplets 
 in the list which gives the sum of zero.
@@ -61,8 +71,8 @@ in the list which gives the sum of zero.
 **Output:**
 
 •Triplets whose sum is equal to zero are printed
- 
 
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%201/Documentation/A3_Triplets.png)
 
 4. Consider the following scenario. You have a list of students who are attending class “Python” and another list of students who are attending class “Web Application”.
 Find the list of students who are attending both the classes. Also find the list of students who are not common in both the classes. Print it.
@@ -71,7 +81,7 @@ Find the list of students who are attending both the classes. Also find the list
 
 •The union and intersection of two lists i.e. Webapp and Python are printed
  
-
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%201/Documentation/A4_List.png)
 
 # Explanation using Code Snippets:
 
@@ -85,27 +95,27 @@ password=input("Please enter the password: ")
 #Special characters are stored in a list
 special_char=['$','@','!','*']
 for i in password:
-****If the given password is less than 6 and greater than 16,the loop is executed and breaks thereafter
+**If the given password is less than 6 and greater than 16,the loop is executed and breaks thereafter**
     if 6>len(password)<16:
         print("The password length should be in range 6-16 characters")
         break
-****If the given password does not have a digit,the loop is executed and breaks thereafter
+**If the given password does not have a digit,the loop is executed and breaks thereafter**
     elif not any(x.isdigit() for x in password):
         print("Should have atleast one number")
         break
-****If the given password does not have special character,the loop is executed and breaks thereafter
+**If the given password does not have special character,the loop is executed and breaks thereafter**
     elif not any(x in special_char for x in password):
         print("Should have special character")
         break
-****Given password is validated for atleast one uppercase character,is not present the loop is executed and breaks thereafter
+**Given password is validated for atleast one uppercase character,is not present the loop is executed and breaks thereafter**
     elif not any(x.isupper() for x in password):
         print("Should have atleast one uppercase character")
         break
-****Given password is validated for atleast one lowercase character,is not present the loop is executed and breaks thereafter
+**Given password is validated for atleast one lowercase character,is not present the loop is executed and breaks thereafter**
     elif not any(x.islower() for x in password):
         print("Should have atleast one lowercase character")
         break
-****Loop is executed if and only password meets all rules
+**Loop is executed if and only password meets all rules**
     else:
         print("Password Accepted by meeting all rules")
         break
@@ -119,23 +129,23 @@ The given input is breakdown to list using spilt() function and then the length 
 sentence=input("Please enter the sentence: ")
 list1=sentence.split()
 var1=len(list1)
-****If the input list is even,then the below if block is executed
+**If the input list is even,then the below if block is executed**
 if(var1%2==0):
     x=var1/2
     y=int(x-1)
     print(list1[y]+" "+list1[y+1])
-****If the input list length is odd,then the below else block is executed
+**If the input list length is odd,then the below else block is executed**
 else:
     x=int(var1/2)
     print(list1[x])
-****List is sorted in increasing order of their respective length
+**List is sorted in increasing order of their respective length**
 sortedwords=sorted(list1, key=len)
-****Longest word is printed after sorting
+**Longest word is printed after sorting**
 print(sortedwords[-1])
 list2=[]
 var2=len(list1)
 y=0
-****The given sentenced is reversed and appended to the new list
+**The given sentenced is reversed and appended to the new list**
 for x in range(var2):
     list2.append(list1[y][::-1])
     y=y+1
@@ -150,16 +160,16 @@ Combinations library is imported from itertools in this code snippet. Different 
 from itertools import combinations
 new_list=[]
 print_list=[]
-****A list is created using combinations function with each combination length set to 3
+**A list is created using combinations function with each combination length set to 3**
 new_list=list(combinations([1,3,6,2,-1,2,8,-2,9], 3))
 var1=len(new_list)
 j=0
-****To check whether the triplet sum is equal to zero
+**To check whether the triplet sum is equal to zero**
 for i in range(var1):
     if(sum(new_list[j])==0):
         print_list.append(new_list[j])
     j=j+1
-****Print all the triplets whose sum is equal to zero
+**Print all the triplets whose sum is equal to zero**
 print(print_list)
 
 **Question 4**
@@ -176,15 +186,15 @@ x=0
 same_list=[]
 diff_list=[]
 for i in range(var1):
-    if webapp[x] in python: ****Compares webapp student list to python student list
-        same_list.append(webapp[x]) ****The students registered for both classes are added to this list
+    if webapp[x] in python: **Compares webapp student list to python student list**
+        same_list.append(webapp[x]) **The students registered for both classes are added to this list**
     else:
-        diff_list.append(webapp[x]) ****The students registered only for single class are added to this list
+        diff_list.append(webapp[x]) **The students registered only for single class are added to this list**
     x=x+1
 y=0
-for j in range(var2): ****Compares python student list to webapp student list
+for j in range(var2): **Compares python student list to webapp student list**
     if python[y] not in webapp:
-        diff_list.append(python[y]) ****The students registered only for single class are added to this list
+        diff_list.append(python[y]) **The students registered only for single class are added to this list**
     y=y+1
 print(same_list)
 print(diff_list)
