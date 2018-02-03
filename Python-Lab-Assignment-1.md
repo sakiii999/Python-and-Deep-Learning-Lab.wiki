@@ -126,7 +126,7 @@ The given input is breakdown to list using spilt() function and then the length 
 
 **Code Snippet:**
 
-sentence=input("Please enter the sentence: ")
+`sentence=input("Please enter the sentence: ")
 list1=sentence.split()
 var1=len(list1)
 **If the input list is even,then the below if block is executed**
@@ -149,7 +149,7 @@ y=0
 for x in range(var2):
     list2.append(list1[y][::-1])
     y=y+1
-print(list2)
+print(list2)`
 
 **Question 3**
 
@@ -157,7 +157,7 @@ Combinations library is imported from itertools in this code snippet. Different 
 
 **Code Snippet:**
 
-from itertools import combinations
+`from itertools import combinations
 new_list=[]
 print_list=[]
 **A list is created using combinations function with each combination length set to 3**
@@ -170,7 +170,7 @@ for i in range(var1):
         print_list.append(new_list[j])
     j=j+1
 **Print all the triplets whose sum is equal to zero**
-print(print_list)
+print(print_list)`
 
 **Question 4**
 
@@ -178,7 +178,7 @@ The union and intersection of the Webapp list and python list are produced using
 
 **Code Snippet:**
 
-webapp=['Saketh','Pujitha','Sravani','Veda'] # Webapplication Student List
+`webapp=['Saketh','Pujitha','Sravani','Veda'] # Webapplication Student List
 python=['Saketh','Pujitha','Sudheesha','Namrata','Sarat'] # Python List
 var1=len(webapp)
 var2=len(python)
@@ -197,7 +197,7 @@ for j in range(var2): **Compares python student list to webapp student list**
         diff_list.append(python[y]) **The students registered only for single class are added to this list**
     y=y+1
 print(same_list)
-print(diff_list)
+print(diff_list)`
 
 # Deployment:
 
