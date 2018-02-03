@@ -91,7 +91,7 @@ I’ve used for and if-elif loop statements to satisfy the given rules and condi
 
 **Code Snippet:**
 
-password=input("Please enter the password: ")
+`password=input("Please enter the password: ")
 #Special characters are stored in a list
 special_char=['$','@','!','*']
 for i in password:
@@ -118,7 +118,7 @@ for i in password:
 **Loop is executed if and only password meets all rules**
     else:
         print("Password Accepted by meeting all rules")
-        break
+        break`
 
 **Question 2**
 
