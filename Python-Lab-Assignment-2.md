@@ -28,7 +28,7 @@ The code snippets are executed and debugged for purpose of software environment.
 
 • Books which are in the range are printed accordingly,
  
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%202/Documentation/LA2_1.png)
 
 
 2. Create a list of contacts and prompt the user for following,
@@ -41,15 +41,15 @@ d) Exit
 
 •  When option ‘a’ is entered the contacts by name are displayed,
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%202/Documentation/LA2_2.1.png)
 
 • When option ‘b’ is entered the contacts by numbers are displayed,
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%202/Documentation/LA2_2.2.png)
 
 • When option ‘c’ is entered the user is prompted for contact name and to enter the new number for desired contact
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%202/Documentation/LA2_2.3.png)
 
 3. Write a python program to create any one of the following management systems. You can also pick one of your own,
 
@@ -64,7 +64,11 @@ e.Expense Tracker System (classes for Expense, Transaction Category etc.)
 
 •
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%202/Documentation/LA2_3.1.png)
+
+•
+
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%202/Documentation/LA2_3.2.png)
 
 4. Using Numpy create random vector of size 15 having only Integers in the range 0 -20. Write a program to find the most frequent item/value in the vector list.
 
@@ -72,7 +76,7 @@ e.Expense Tracker System (classes for Expense, Transaction Category etc.)
 
 •  The most frequent item in the vector list is printed using argmax method.
  
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%202/Documentation/LA2_4.png)
 
 # Code Snippets:
 
