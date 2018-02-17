@@ -95,7 +95,7 @@ print("You can purchase these books ("+str1+")")`
 
 **Code Snippet 2:**
 
-Contact_list=[{"name":"Saketh","number":"1234","email":"sakethgaruda@gmail.com"},{"name":"Sarat","number":"5678","email":"tracesarat@gmail.com"}]
+`Contact_list=[{"name":"Saketh","number":"1234","email":"sakethgaruda@gmail.com"},{"name":"Sarat","number":"5678","email":"tracesarat@gmail.com"}]
 #While loop is used to prompt the menu options until user exits program
 while True:
     print("a) Display contact by name")
@@ -123,6 +123,12 @@ while True:
         print(Contact_list)
     elif userinput=='d':
         break
+
+
+
+
+
+`
 
 **Code Snippet 3:**
 
