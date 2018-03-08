@@ -37,7 +37,7 @@ The code snippets are executed and debugged for purpose of software environment.
 
 * Scatter Plot for LDA
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%203/Documentation/LA3_1.3.PNG)
 
 2. Implementing Support Vector Machine classification model on the given dataset using Linear and RBF kernels.
 
