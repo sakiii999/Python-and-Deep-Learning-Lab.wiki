@@ -29,11 +29,11 @@ The code snippets are executed and debugged for purpose of software environment.
 
 * Accuracy of the model using Linear Discriminant Analysis model
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%203/Documentation/LA3_1.1.png)
 
 * Accuracy of the model using Logistic Regression model
  
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%203/Documentation/LA3_1.2.png)
 
 
 2. Implementing Support Vector Machine classification model on the given dataset using Linear and RBF kernels.
@@ -42,7 +42,7 @@ The code snippets are executed and debugged for purpose of software environment.
 
 * Accuracy with linear kernel and accuracy with RBF kernel
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%203/Documentation/LA3_2.png)
 
 3. Applying lemmatization on a text file and find the word frequency of bi-grams. Also return the top five bigrams from the frequency of bigrams and return the concatenated sentence with the list of top five bigrams.
 
@@ -50,10 +50,9 @@ The code snippets are executed and debugged for purpose of software environment.
 
 * The output file contains the lemmatized words and list of top five bigrams from the word frequency bigrams. The program also produces the concatenated sentence with the top five bigrams in the text content.
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%203/Documentation/LA3_3.1.png)
 
-
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%203/Documentation/LA3_3.2.png)
 
 4. Report your views on the k nearest neighbor algorithm and how it affects the accuracy if value of k changes.
 
@@ -61,11 +60,11 @@ The code snippets are executed and debugged for purpose of software environment.
 
 * Accuracy calculated using knn model with neighbors=1
  
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%203/Documentation/LA3_4.1.png)
 
 * Accuracy calculated using knn model with neighbors=50
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Python%20Lab%20Assignment%203/Documentation/LA3_4.2.png)
 
 # Code Snippets:
 
