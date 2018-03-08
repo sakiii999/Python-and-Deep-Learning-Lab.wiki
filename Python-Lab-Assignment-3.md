@@ -95,8 +95,8 @@ logistic=LogisticRegression() #Applying logistic regression
 logistic.fit(xtrain,ytrain)
 yprediction=logistic.predict(xtest) #Predicting the outcomes
 #Calculating the accuracy score by applying LDA model
-print("The accuracy score is ",accuracy_score(yprediction,ytest))
-`
+print("The accuracy score is ",accuracy_score(yprediction,ytest))`
+
 
 **Code Snippet 2:**
 
