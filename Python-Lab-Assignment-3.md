@@ -109,6 +109,9 @@ plt.legend(loc='best', shadow=False, scatterpoints=1)
 plt.title('LDA for the given dataset is')
 plt.show()`
 
+**Solution for Problem 2**
+
+The accuracy for both the models is different where accuracy score for linear kernel is 0.93333333 and accuracy for RBF kernel i.e. non-linear kernel is 1.0. Using linear when number of features is large whereas RBF kernel can be used when number of features is comparably smaller in size and expecting a predictive performance. For given iris dataset if the random state value is set higher for linear model than RBF kernel, then accuracy results of RBF model are best, vice-versa. 
 
 **Code Snippet 2:**
 
