@@ -185,9 +185,9 @@ print("Concatenated sentence") #The final concatenated sentence
 print(max(concatenatesentence))
 `
 
-**Problem for Solution 4**
+**Solution for Problem 4**
 
-The accuracy is affected whenever the K value is increased or decreased as it affects the test data point that belongs to the same class or different class. When K decreases i.e. K=1, the resolution is too fine which makes the model over fit and results in less accuracy. Whereas K increases i.e. K=50, then the model is said to be under fit and provide correct classification which results in best accuracy.
+The accuracy is affected whenever the K value is increased or decreased as it affects the test data point that belongs to the same class or different class. When K increases i.e. K=50, the resolution is too fine which makes the model under fit and results in less accuracy. Whereas K decreases i.e. K=1, then the model is said to be over fit and provide correct classification which results in best accuracy.
 
 **Code Snippet 4:**
 
