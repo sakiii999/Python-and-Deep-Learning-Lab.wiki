@@ -23,6 +23,7 @@ The main objective for this lab assignment is to know the working of
 
 Applying the sigmoid function to the given equation in order to get the result in Boolean function,
 * Z= Sigmoid(X*W+b)
+
 To calculate the loss we have used the built in entropy function ‘tf.nn.sigmoid_cross_entropy_with_logits()’,
 * loss = tf.reduce_mean(tf.nn.sigmoid_cross_entropy_with_logits(logits=Z, labels=y))
 
