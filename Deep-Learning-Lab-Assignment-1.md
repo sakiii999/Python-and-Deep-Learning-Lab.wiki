@@ -55,25 +55,25 @@ The parameters to be considered while constructing the model are,
 
 ## Source Code & Output with learning rate as 0.0001
 
-
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%201/Documentation/Logistic%20Regression%201.png)
 
 ## Source Code & Output with learning rate as 0.001
 
-
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%201/Documentation/Logistic%20Regression%202.png)
 
 ## Source Code $ Output with learning rate as 0.0002
 
-
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%201/Documentation/Logistic%20Regression%203.png)
 
 When we change the hyper parameter i.e. learning rate the accuracy rate varies for each iteration. If learning rate is increased the accuracy is decreased accordingly and if learning rate is decreased then the accuracy is increased.
 
 ## Source Code (Function Block)
 
-
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%201/Documentation/LR%20Function.png)
 
 ## Visualization Graph in TensorBoard
 
-
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%201/Documentation/Tensor%20Flow.png)
 
 # References:
 
