@@ -51,29 +51,29 @@ The parameters to be considered while constructing the model are,
 
 ## Source Code
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%202/Documentation/Source%20Code%201.png)
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%202/Documentation/Source%20Code%202.png)
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%202/Documentation/Source%20Code%203.png)
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%202/Documentation/Cycle%201.PNG)
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%202/Documentation/Cycle%202.PNG)
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%202/Documentation/Dataset%20Load.PNG)
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%202/Documentation/Training%20data.PNG)
 
 ## Output
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%202/Documentation/Output%201.PNG)
 
 When we change the hyper parameters the as decrease in intervals and increase in batch size then the accuracy decreases accordingly and vice versa. Increasing the batch size to larger number can increase accuracy to greater scale.
 
 ## Visualization Graph in TensorBoard
 
-![]()
+![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%202/Documentation/Visualization%20Graph.PNG)
 
 ## Source Code
 
