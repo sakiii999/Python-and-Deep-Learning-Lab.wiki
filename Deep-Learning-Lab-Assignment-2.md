@@ -4,14 +4,14 @@
 
 # Introduction:
 
-This lab assignment helps in learning about the working of tensor flow with logistic regression using python. Visualization charts and graphs are created and displayed in tensor board.
+This lab assignment helps in learning about the working of tensor flow and implementation of text classification with CNN model using python. Visualization charts and graphs are created and displayed in tensor board.
 
 # Objective:
 
 The main objective for this lab assignment is to know the working of 
-* Logistic regression using tensor flow
+* Implementation of text classification with CNN model
 * Creating visualization graphs using tensor board
-* To change the hyper parameters and get the results
+* To change the hyper parameters such as learning rate and get the results 
 
 # Configuration:
 
@@ -21,132 +21,265 @@ The main objective for this lab assignment is to know the working of
 
 # Approaches/Methods:
 
-Applying the sigmoid function to the given equation in order to get the result in Boolean function,
-* Z= Sigmoid(X*W+b)
-
-To calculate the loss we have used the built in entropy function ‘tf.nn.sigmoid_cross_entropy_with_logits()’,
-* loss = tf.reduce_mean(tf.nn.sigmoid_cross_entropy_with_logits(logits=Z, labels=y))
+The CNN model is implemented using python libraries 3.6, tensorflow and visualization graphs are created using tensor board.
 
 # Workflow:
 
 The workflow for the entire model is as follows,
-* Importing load_breast_cancer from sklearn datasets
-* Assigning data and target datasets to the define variable
-* Reshaping the array of values to tensor flow values
-* Minimizing error using cross entropy
-* Gradient descent
-* Initializing the session
-* Creating the graphs usinf FileWriter method
-* Displaying cost reduction for each iteration
-* Calling the function
-* Calculating accuracy score for the regression model
+
+* Loading dataset using import library modules
+* Processing data
+* Performing CNN operations on data
+* Calculating loss and predicting accuracy
+* Using session graph for creating visualization graphs in tensorboard.
 
 # Dataset:
 
-The dataset consists of 569 rows and 30 columns consist of 2 classes.
+Consumer complaints dataset is used in this exercise, which consists of 11 classes.
 
 # Parameters:
 
 The parameters to be considered while constructing the model are,
-* No over fitting of the model
-* There should be no empty values in the set
-* Must use gradient descent optimizer for accurate results
+
+* Number of epochs
+* Batch Size
+* Embedding dimensions
+* Size of filter
+* Probability check
 
 # Evaluation and Discussion
 
-## Source Code & Output with learning rate as 0.0001
+## Source Code
 
-![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%201/Documentation/Logistic%20Regression%201.png)
+![]()
 
-## Source Code & Output with learning rate as 0.001
+![]()
 
-![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%201/Documentation/Logistic%20Regression%202.png)
+![]()
 
-## Source Code $ Output with learning rate as 0.0002
+![]()
 
-![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%201/Documentation/Logistic%20Regression%203.png)
+![]()
 
-When we change the hyper parameter i.e. learning rate the accuracy rate varies for each iteration. If learning rate is increased the accuracy is decreased accordingly and if learning rate is decreased then the accuracy is increased.
+![]()
 
-## Source Code (Function Block)
+![]()
 
-![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%201/Documentation/LR%20Function.png)
+## Output
+
+![]()
+
+When we change the hyper parameters the as decrease in intervals and increase in batch size then the accuracy decreases accordingly and vice versa. Increasing the batch size to larger number can increase accuracy to greater scale.
 
 ## Visualization Graph in TensorBoard
 
-![](https://github.com/sakiii999/Python-and-Deep-Learning-Lab/blob/master/Deep%20Learning%20Lab%20Assignment%201/Documentation/Tensor%20Flow.png)
+![]()
 
 ## Source Code
 
 ```python
 
-import tensorflow as tf
-import numpy as np
-#Importing load_breast_cancer from sklearn datasets
-from sklearn.datasets import load_breast_cancer
-from Sample import pred
+class TextCNN(object):
+	def __init__(self, sequence_length, num_classes, vocab_size, embedding_size, filter_sizes, num_filters, l2_reg_lambda=0.0):
+		# Placeholders for input, output and dropout
+		self.input_x = tf.placeholder(tf.int32, [None, sequence_length], name='input_x')
+		self.input_y = tf.placeholder(tf.float32, [None, num_classes], name='input_y')
+		self.dropout_keep_prob = tf.placeholder(tf.float32, name='dropout_keep_prob')
 
-dataset = load_breast_cancer()
+		# Keeping track of l2 regularization loss (optional)
+		l2_loss = tf.constant(0.0)
 
-#Assigning data and target datasets to the define variables
-data = dataset.data
-labels = dataset.target
+		# Embedding layer
+		with tf.device('/cpu:0'), tf.name_scope('embedding'):
+			W = tf.Variable(tf.random_uniform([vocab_size, embedding_size], -1.0, 1.0), name='W')
+			self.embedded_chars = tf.nn.embedding_lookup(W, self.input_x)
+			self.embedded_chars_expanded = tf.expand_dims(self.embedded_chars, -1)
 
-labels = np.array(labels).reshape(569, 1)
+		# Create a convolution + maxpool layer for each filter size
+		pooled_outputs = []
+		for i, filter_size in enumerate(filter_sizes):
+			with tf.name_scope('conv-maxpool-%s' % filter_size):
+				# Convolution Layer
+				filter_shape = [filter_size, embedding_size, 1, num_filters]
+				W = tf.Variable(tf.truncated_normal(filter_shape, stddev=0.1), name='W')
+				b = tf.Variable(tf.constant(0.1, shape=[num_filters]), name='b')
+				conv = tf.nn.conv2d(
+					self.embedded_chars_expanded,
+					W,
+					strides=[1, 1, 1, 1],
+					padding='VALID',
+					name='conv')
 
-#Reshaping the array of values to tensor flow values
-X = tf.placeholder(tf.float32, shape=[None, 30])
-y = tf.placeholder(tf.float32, shape=[None, 1])
+				# Apply nonlinearity
+				h = tf.nn.relu(tf.nn.bias_add(conv, b), name='relu')
 
-tf.set_random_seed(1)
+				# Maxpooling over the outputs
+				pooled = tf.nn.max_pool(
+					h,
+					ksize=[1, sequence_length - filter_size + 1, 1, 1],
+					strides=[1, 1, 1, 1],
+					padding='VALID',
+					name='pool')
+				pooled_outputs.append(pooled)
 
-W = tf.Variable(tf.zeros([30, 1]))
-b = 0
+		# Combine all the pooled features
+		num_filters_total = num_filters * len(filter_sizes)
+		self.h_pool = tf.concat(pooled_outputs,3)
+		self.h_pool_flat = tf.reshape(self.h_pool, [-1, num_filters_total])
 
-Z = tf.nn.sigmoid(tf.add(tf.matmul(X, W), b))
+		# Add dropout
+		with tf.name_scope('dropout'):
+			self.h_drop = tf.nn.dropout(self.h_pool_flat, self.dropout_keep_prob)
 
-#Minimizing error using cross entropy
-loss = tf.reduce_mean(tf.nn.sigmoid_cross_entropy_with_logits(logits=Z, labels=y))
-#Gradient descent
-opt = tf.train.GradientDescentOptimizer(learning_rate=0.0001).minimize(loss)
+		# Final (unnormalized) scores and predictions
+		with tf.name_scope('output'):
+			W = tf.get_variable(
+				'W',
+				shape=[num_filters_total, num_classes],
+				initializer=tf.contrib.layers.xavier_initializer())
+			b = tf.Variable(tf.constant(0.1, shape=[num_classes]), name='b')
+			l2_loss += tf.nn.l2_loss(W)
+			l2_loss += tf.nn.l2_loss(b)
+			self.scores = tf.nn.xw_plus_b(self.h_drop, W, b, name='scores')
+			self.predictions = tf.argmax(self.scores, 1, name='predictions')
 
-init = tf.global_variables_initializer()
+		# Calculate mean cross-entropy loss
+		with tf.name_scope('loss'):
+			losses = tf.nn.softmax_cross_entropy_with_logits(labels = self.input_y, logits = self.scores) #  only named arguments accepted            
+			self.loss = tf.reduce_mean(losses) + l2_reg_lambda * l2_loss
 
-with tf.Session() as sess:
-    # Initializing the session
-    sess.run(init)
-    # Creating the graphs usinf FileWriter method
-    writer = tf.summary.FileWriter("./graphs/logistic_reg", sess.graph)
+		# Accuracy
+		with tf.name_scope('accuracy'):
+			correct_predictions = tf.equal(self.predictions, tf.argmax(self.input_y, 1))
+			self.accuracy = tf.reduce_mean(tf.cast(correct_predictions, 'float'), name='accuracy')
 
-    for i in range(500):
+		with tf.name_scope('num_correct'):
+			correct_predictions = tf.equal(self.predictions, tf.argmax(self.input_y, 1))
+			self.num_correct = tf.reduce_sum(tf.cast(correct_predictions, 'float'), name='num_correct')
 
-        _, acc = sess.run([opt, loss], feed_dict={X: data, y: labels})
+def train_cnn():
+	"""Step 0: load sentences, labels, and training parameters"""
+	train_file = sys.argv[1]
+	x_raw, y_raw, df, labels = data_helper.load_data_and_labels(train_file)
 
-        if i % 50 == 0:
-            # Displaying cost reduction for each iteration
-            print("cost: " + str(acc))
+	parameter_file = sys.argv[2]
+	params = json.loads(open(parameter_file).read())
 
-    writer.close()
-    weights = sess.run(W)
-outs = pred(data, weights) #Calling the function
-#Calculating accuracy score for the regression model
-print("Accuracy Score is: {} %".format(100 - np.mean(np.abs(outs - labels)) * 100))
+	"""Step 1: pad each sentence to the same length and map each word to an id"""
+	max_document_length = max([len(x.split(' ')) for x in x_raw])
+	logging.info('The maximum length of all sentences: {}'.format(max_document_length))
+	vocab_processor = learn.preprocessing.VocabularyProcessor(max_document_length)
+	x = np.array(list(vocab_processor.fit_transform(x_raw)))
+	y = np.array(y_raw)
 
-def pred(X, parameters):
-    parameters = tf.convert_to_tensor(parameters)
+	"""Step 2: split the original dataset into train and test sets"""
+	x_, x_test, y_, y_test = train_test_split(x, y, test_size=0.1, random_state=42)
 
-    x = tf.placeholder(tf.float32, [None, 30])
+	"""Step 3: shuffle the train set and split the train set into train and dev sets"""
+	shuffle_indices = np.random.permutation(np.arange(len(y_)))
+	x_shuffled = x_[shuffle_indices]
+	y_shuffled = y_[shuffle_indices]
+	x_train, x_dev, y_train, y_dev = train_test_split(x_shuffled, y_shuffled, test_size=0.1)
 
-    z = tf.nn.sigmoid(tf.matmul(x, parameters))
+	"""Step 4: save the labels into labels.json since predict.py needs it"""
+	with open('./labels.json', 'w') as outfile:
+		json.dump(labels, outfile, indent=4)
 
-    sess = tf.Session()
-    prediction = sess.run(z, feed_dict={x: X})
+	logging.info('x_train: {}, x_dev: {}, x_test: {}'.format(len(x_train), len(x_dev), len(x_test)))
+	logging.info('y_train: {}, y_dev: {}, y_test: {}'.format(len(y_train), len(y_dev), len(y_test)))
 
-    return prediction
+	"""Step 5: build a graph and cnn object"""
+	graph = tf.Graph()
+	with graph.as_default():
+		session_conf = tf.ConfigProto(allow_soft_placement=True, log_device_placement=False)
+		sess = tf.Session(config=session_conf)
+		with sess.as_default():
+			cnn = TextCNN(
+				sequence_length=x_train.shape[1],
+				num_classes=y_train.shape[1],
+				vocab_size=len(vocab_processor.vocabulary_),
+				embedding_size=params['embedding_dim'],
+				filter_sizes=list(map(int, params['filter_sizes'].split(","))),
+				num_filters=params['num_filters'],
+				l2_reg_lambda=params['l2_reg_lambda'])
+
+			global_step = tf.Variable(0, name="global_step", trainable=False)
+			optimizer = tf.train.AdamOptimizer(1e-3)
+			grads_and_vars = optimizer.compute_gradients(cnn.loss)
+			train_op = optimizer.apply_gradients(grads_and_vars, global_step=global_step)
+
+			timestamp = str(int(time.time()))
+			out_dir = os.path.abspath(os.path.join(os.path.curdir, "trained_model_" + timestamp))
+
+			checkpoint_dir = os.path.abspath(os.path.join(out_dir, "checkpoints"))
+			checkpoint_prefix = os.path.join(checkpoint_dir, "model")
+			if not os.path.exists(checkpoint_dir):
+				os.makedirs(checkpoint_dir)
+			saver = tf.train.Saver()
+
+			# One training step: train the model with one batch
+			def train_step(x_batch, y_batch):
+				feed_dict = {
+					cnn.input_x: x_batch,
+					cnn.input_y: y_batch,
+					cnn.dropout_keep_prob: params['dropout_keep_prob']}
+				_, step, loss, acc = sess.run([train_op, global_step, cnn.loss, cnn.accuracy], feed_dict)
+
+			# One evaluation step: evaluate the model with one batch
+			def dev_step(x_batch, y_batch):
+				feed_dict = {cnn.input_x: x_batch, cnn.input_y: y_batch, cnn.dropout_keep_prob: 1.0}
+				step, loss, acc, num_correct = sess.run([global_step, cnn.loss, cnn.accuracy, cnn.num_correct], feed_dict)
+				return num_correct
+
+			# Save the word_to_id map since predict.py needs it
+			vocab_processor.save(os.path.join(out_dir, "vocab.pickle"))
+			sess.run(tf.global_variables_initializer())
+
+			# Training starts here
+			train_batches = data_helper.batch_iter(list(zip(x_train, y_train)), params['batch_size'], params['num_epochs'])
+			best_accuracy, best_at_step = 0, 0
+
+			"""Step 6: train the cnn model with x_train and y_train (batch by batch)"""
+			for train_batch in train_batches:
+				x_train_batch, y_train_batch = zip(*train_batch)
+				train_step(x_train_batch, y_train_batch)
+				current_step = tf.train.global_step(sess, global_step)
+
+				"""Step 6.1: evaluate the model with x_dev and y_dev (batch by batch)"""
+				if current_step % params['evaluate_every'] == 0:
+					dev_batches = data_helper.batch_iter(list(zip(x_dev, y_dev)), params['batch_size'], 1)
+					total_dev_correct = 0
+					for dev_batch in dev_batches:
+						x_dev_batch, y_dev_batch = zip(*dev_batch)
+						num_dev_correct = dev_step(x_dev_batch, y_dev_batch)
+						total_dev_correct += num_dev_correct
+
+					dev_accuracy = float(total_dev_correct) / len(y_dev)
+					logging.critical('Accuracy on dev set: {}'.format(dev_accuracy))
+
+					"""Step 6.2: save the model if it is the best based on accuracy on dev set"""
+					if dev_accuracy >= best_accuracy:
+						best_accuracy, best_at_step = dev_accuracy, current_step
+						path = saver.save(sess, checkpoint_prefix, global_step=current_step)
+						logging.critical('Saved model at {} at step {}'.format(path, best_at_step))
+						logging.critical('Best accuracy is {} at step {}'.format(best_accuracy, best_at_step))
+
+			"""Step 7: predict x_test (batch by batch)"""
+			test_batches = data_helper.batch_iter(list(zip(x_test, y_test)), params['batch_size'], 1)
+			total_test_correct = 0
+			for test_batch in test_batches:
+				x_test_batch, y_test_batch = zip(*test_batch)
+				num_test_correct = dev_step(x_test_batch, y_test_batch)
+				total_test_correct += num_test_correct
+
+			test_accuracy = float(total_test_correct) / len(y_test)
+			logging.critical('Accuracy on test set is {} based on the best model {}'.format(test_accuracy, path))
+			logging.critical('The training is complete')
 
 ```
 
 # References:
 
-* http://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html
 * https://www.tensorflow.org/tutorials/wide
+* https://www.kaggle.com/cfpb/us-consumer-finance-complaints
+* https://github.com/jiegzhan/multi-class-text-classification-cnn
